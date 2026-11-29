@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Shipped. Weekly, Week of 2026-11-23</title>
+<meta property="og:title" content="Shipped. Weekly, Week of 2026-11-23">
+<meta property="og:description" content="The week the agent stack got its instruction layer, safety became a hardware guarantee and a courtroom argument, and OpenAI filed proofs on two open math problems.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://eddiebelaval.github.io/shipped/anthropic-weekly/2026-48.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shipped. Weekly, Week of 2026-11-23">
+<meta name="twitter:description" content="The week the agent stack got its instruction layer, safety became a hardware guarantee and a courtroom argument, and OpenAI filed proofs on two open math problems.">
+<meta property="og:image" content="https://id8labs.app/shipped/og-weekly-v1.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="description" content="The week the agent stack got its instruction layer, safety became a hardware guarantee and a courtroom argument, and OpenAI filed proofs on two open math problems.">
+<meta name="author" content="Eddie Belaval">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='75' cy='62' r='14' fill='%23FF6B35'/%3E%3Ctext x='10' y='75' font-family='Georgia,serif' font-weight='700' font-size='62' fill='%231a1a1a'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,700&family=Archivo:wght@300;400;500;600;700;800;900&family=Archivo+Narrow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><style>
+
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{background:#FAF8F4;color:#0b0b0b;font-family:'Archivo',sans-serif;overflow-x:hidden}
+::selection{background:#FF6B35;color:#fff}
+
+:root{
+  --orange:#FF6B35;
+  --ink:#0b0b0b;
+  --paper:#FAF8F4;
+  --paper-shadow:#f2f0e8;
+  --body:#2a2a2a;
+  --muted:#5a5a5a;
+  --gray:#8a8a8a;
+  --hair:rgba(11,11,11,0.12);
+  --hair-soft:rgba(11,11,11,0.06);
+  --hair-hard:rgba(11,11,11,0.22);
+  --disp:'Fraunces', 'Times New Roman', serif;
+  --sans:'Archivo', system-ui, sans-serif;
+  --narrow:'Archivo Narrow', 'Archivo', sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+}
+
+body::before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:1000;opacity:.28;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0.02  0 0 0 0 0.02  0 0 0 0 0.02  0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.pub-bar{
+  position:sticky;top:0;z-index:100;
+  background:var(--paper);
+  border-bottom:1px solid var(--hair);
+  padding:0 28px;height:42px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--narrow);
+  font-size:11px;font-weight:600;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--ink);
+}
+.pub-bar-left,.pub-bar-right{display:flex;align-items:center;gap:16px}
+.pub-bar-mark{font-family:var(--disp);font-weight:500;font-size:16px;letter-spacing:-.01em;text-transform:none;font-style:italic}
+.pub-bar-mark .dot{color:var(--orange)}
+.pub-bar-sep{width:1px;height:12px;background:var(--hair-hard)}
+.pub-bar-meta{color:var(--muted)}
+.pub-bar-link{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;transition:color .15s ease}
+.pub-bar-link:hover{color:var(--orange)}
+.colophon-link{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;transition:color .15s ease}
+.colophon-link:hover{color:var(--orange)}
+.colophon-foot .colophon-link b{color:var(--paper)}
+.pub-bar-folio{color:var(--ink)}
+.pub-bar-folio b{font-weight:600;color:var(--orange)}
+.pub-bar-cta{
+  display:inline-block;background:var(--ink);color:var(--paper);
+  text-decoration:none;border:1px solid var(--ink);border-radius:10px;
+  font-family:var(--narrow);font-weight:700;font-size:11px;
+  letter-spacing:.2em;text-transform:uppercase;
+  padding:6px 14px;transition:background .15s ease,border-color .15s ease;
+}
+.pub-bar-cta:hover{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+@media (max-width:720px){
+  .pub-bar-hide-sm{display:none}
+  .pub-bar{padding:0 16px}
+  .pub-bar-cta{padding:5px 10px;letter-spacing:.12em}
+}
+
+.folio{
+  font-family:var(--narrow);
+  font-size:10px;font-weight:500;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--gray);
+  display:flex;align-items:center;gap:10px;
+}
+.folio b{color:var(--ink);font-weight:700}
+.folio .ruler{width:28px;height:1px;background:var(--hair-hard)}
+.folio .dot{color:var(--orange)}
+
+.section{
+  position:relative;
+  padding:64px 28px 40px;
+  max-width:1280px;margin:0 auto;
+}
+.section-folio{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--ink);
+  margin-bottom:44px;
+}
+.section-folio-left{display:flex;align-items:center;gap:14px}
+.section-folio-label{
+  font-family:var(--narrow);
+  font-size:11px;font-weight:700;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--ink);
+}
+.section-folio-sub{
+  font-family:var(--disp);font-style:italic;
+  font-size:13px;color:var(--muted);
+}
+
+.open-section{background:var(--paper)}
+.open-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:32px;
+}
+.open-lead{
+  grid-column:2 / span 7;
+}
+.open-quote{
+  font-family:var(--disp);
+  font-variation-settings:"opsz" 144;
+  font-weight:500;font-size:clamp(36px,5vw,72px);
+  line-height:1.02;letter-spacing:-.025em;
+  color:var(--ink);
+  margin-bottom:36px;
+  padding-bottom:28px;
+  border-bottom:1px solid var(--hair-hard);
+}
+.open-quote em{font-style:italic;color:var(--orange);font-weight:500}
+.open-prose{
+  font-family:var(--disp);
+  font-variation-settings:"opsz" 14;
+  font-weight:400;font-size:18px;line-height:1.68;
+  color:var(--body);
+  max-width:620px;
+}
+.open-prose p{margin-bottom:22px}
+.open-prose em{font-style:italic;color:var(--ink)}
+.open-aside{
+  grid-column:10 / span 3;
+  border-top:1px solid var(--ink);
+  padding-top:16px;
+  font-family:var(--narrow);
+  font-size:11px;font-weight:500;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted);
+  line-height:1.9;
+}
+.open-aside b{color:var(--ink);font-weight:700}
+@media(max-width:860px){
+  .open-lead{grid-column:1 / -1}
+  .open-aside{grid-column:1 / -1;margin-top:16px}
+}
+
+.feature-opener{
+  display:grid;
+  grid-template-columns:72px 1fr minmax(0,320px);
+  gap:32px;
+  padding:56px 28px 40px;
+  max-width:1280px;margin:0 auto;
+  position:relative;
+  border-top:2px solid var(--ink);
+}
+.feature-opener::before{
+  content:"";
+  position:absolute;
+  left:100px;top:0;bottom:0;
+  width:1px;background:var(--hair);
+}
+.vert-label{
+  position:relative;
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  font-family:var(--narrow);
+  font-size:13px;font-weight:700;letter-spacing:.48em;
+  text-transform:uppercase;color:var(--ink);
+  align-self:start;
+  padding-top:12px;
+  white-space:nowrap;
+}
+.vert-label .vert-num{
+  color:var(--orange);
+  font-family:var(--disp);
+  font-style:italic;font-weight:500;
+  letter-spacing:-.02em;
+  margin-top:12px;display:inline-block;
+  writing-mode:horizontal-tb;
+  transform:rotate(180deg);
+  font-size:20px;
+}
+.feature-heading{min-width:0}
+.feature-kicker{
+  font-family:var(--narrow);
+  font-size:10px;font-weight:700;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--orange);
+  margin-bottom:20px;
+}
+.feature-title{
+  font-family:var(--disp);font-weight:700;
+  font-variation-settings:"opsz" 144;
+  font-size:clamp(52px,8vw,128px);
+  line-height:.9;letter-spacing:-.042em;
+  color:var(--ink);
+  margin-bottom:24px;
+}
+.feature-title em{font-style:italic;font-weight:400;color:var(--ink)}
+.feature-deck{
+  font-family:var(--disp);font-weight:400;
+  font-variation-settings:"opsz" 72;
+  font-size:clamp(20px,2.4vw,28px);
+  line-height:1.3;letter-spacing:-.01em;
+  color:var(--muted);
+  max-width:640px;
+  margin-bottom:24px;
+}
+.feature-meta{
+  padding-top:18px;
+  border-top:1px solid var(--hair);
+  font-family:var(--narrow);
+  font-size:10px;font-weight:600;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--muted);
+  line-height:1.8;
+}
+.feature-meta b{color:var(--ink);font-weight:700}
+.feature-right{
+  padding-top:28px;
+  border-top:1px solid var(--hair);
+  font-family:var(--disp);font-style:italic;
+  font-size:15px;line-height:1.55;color:var(--muted);
+}
+.feature-right-label{
+  display:block;
+  font-family:var(--narrow);font-style:normal;
+  font-size:10px;font-weight:700;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--ink);
+  margin-bottom:10px;
+}
+@media(max-width:860px){
+  .feature-opener{grid-template-columns:1fr;gap:16px}
+  .feature-opener::before{display:none}
+  .vert-label{writing-mode:horizontal-tb;transform:none;font-size:11px}
+  .vert-label .vert-num{writing-mode:horizontal-tb;transform:none;margin-left:16px}
+  .feature-right{grid-column:1 / -1}
+}
+
+.prose-well{
+  max-width:1280px;margin:0 auto;padding:0 28px 56px;
+  display:grid;grid-template-columns:72px 1fr minmax(0,320px);
+  gap:32px;position:relative;
+}
+.prose-well::before{
+  content:"";position:absolute;left:100px;top:0;bottom:0;
+  width:1px;background:var(--hair);
+}
+.prose-marginalia{
+  grid-column:1;
+  font-family:var(--narrow);
+  font-size:10px;font-weight:600;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--gray);
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  align-self:start;padding-top:8px;
+  white-space:nowrap;
+}
+.prose{
+  grid-column:2;
+  font-family:var(--disp);
+  font-variation-settings:"opsz" 14;
+  font-weight:400;font-size:19px;line-height:1.66;
+  color:var(--body);
+  max-width:640px;
+}
+.prose p{margin-bottom:24px}
+.prose em{font-style:italic;color:var(--ink)}
+.prose strong{font-weight:600;color:var(--ink)}
+.prose code{
+  font-family:var(--mono);font-size:.86em;
+  background:var(--paper-shadow);padding:1px 6px;
+  border-radius:3px;color:var(--ink);
+}
+.prose a{color:var(--ink);border-bottom:1px solid var(--hair-hard);text-decoration:none;transition:color .15s,border-color .15s}
+.prose a:hover{color:var(--orange);border-bottom-color:var(--orange)}
+.prose-aside{
+  grid-column:3;
+  font-family:var(--narrow);
+  font-size:11px;font-weight:500;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);
+  border-top:1px solid var(--ink);padding-top:14px;
+  line-height:1.8;
+}
+.prose-aside b{color:var(--ink);font-weight:700}
+
+.drop-cap::first-letter{
+  font-family:var(--disp);
+  font-variation-settings:"opsz" 144;
+  font-weight:700;
+  font-size:9.2em;
+  float:left;line-height:.78;
+  padding:.02em 12px 0 0;
+  margin:.02em 4px -.1em -2px;
+  color:var(--ink);
+}
+.drop-cap-orange::first-letter{
+  color:var(--orange);
+}
+
+@media(max-width:860px){
+  .prose-well{grid-template-columns:1fr;padding-left:20px;padding-right:20px}
+  .prose-well::before{display:none}
+  .prose-marginalia{display:none}
+  .prose{grid-column:1}
+  .prose-aside{grid-column:1;margin-top:20px}
+  .drop-cap::first-letter{font-size:6.6em}
+}
+
+.quiet-section{
+  max-width:1280px;margin:0 auto;padding:64px 28px 24px;
+  display:grid;grid-template-columns:repeat(12,1fr);gap:24px;
+}
+.quiet-head{
+  grid-column:1 / span 3;
+}
+.quiet-title{
+  font-family:var(--disp);font-style:italic;font-weight:400;
+  font-variation-settings:"opsz" 72;
+  font-size:32px;line-height:1;letter-spacing:-.02em;
+  color:var(--ink);
+}
+.quiet-title em{color:var(--orange);font-style:normal;font-weight:500}
+.quiet-kicker{
+  font-family:var(--narrow);
+  font-size:10px;font-weight:700;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--muted);
+  margin-bottom:10px;
+}
+.quiet-body{
+  grid-column:5 / -1;
+  font-family:var(--disp);font-size:17px;line-height:1.65;color:var(--body);
+  padding-left:24px;border-left:1px solid var(--ink);
+}
+.quiet-body p{margin-bottom:16px}
+.quiet-body strong{font-weight:600;color:var(--ink)}
+@media(max-width:860px){
+  .quiet-head,.quiet-body{grid-column:1 / -1}
+  .quiet-body{padding-left:0;border-left:none;border-top:1px solid var(--ink);padding-top:18px}
+}
+
+.close-section{
+  background:var(--ink);color:var(--paper);
+  padding:120px 28px 140px;
+  position:relative;
+  text-align:center;
+}
+.close-kicker{
+  font-family:var(--narrow);
+  font-size:11px;font-weight:700;letter-spacing:.38em;
+  text-transform:uppercase;color:rgba(250,250,247,.5);
+  margin-bottom:48px;
+}
+.close-stack{
+  max-width:780px;margin:0 auto;
+  display:flex;flex-direction:column;gap:32px;
+}
+.close-line{
+  font-family:var(--disp);font-weight:400;
+  font-variation-settings:"opsz" 96;
+  font-size:clamp(26px,3.6vw,46px);
+  line-height:1.18;letter-spacing:-.018em;
+  color:var(--paper);
+}
+.close-line em{font-style:italic;color:var(--orange);font-weight:500}
+.close-final{
+  font-style:italic;color:var(--orange);
+  font-size:clamp(18px,2.2vw,26px);
+  line-height:1.5;letter-spacing:0;
+  max-width:580px;margin:0 auto;
+  font-variation-settings:"opsz" 36;
+}
+.close-coda-start{
+  margin-top:48px;position:relative;
+}
+.close-coda-start::before{
+  content:"";display:block;
+  width:32px;height:1px;
+  background:rgba(217,107,73,.45);
+  margin:0 auto 36px;
+}
+.close-mark{
+  margin-top:72px;
+  font-family:var(--disp);
+  font-size:48px;color:rgba(250,250,247,.3);
+  letter-spacing:.8em;
+}
+
+.log-divider{
+  background:var(--paper);
+  padding:96px 28px 48px;
+  text-align:center;
+  border-top:3px double var(--ink);
+  border-bottom:1px solid var(--ink);
+  max-width:1280px;margin:0 auto;
+}
+.log-divider-kicker{
+  font-family:var(--narrow);
+  font-size:11px;font-weight:700;letter-spacing:.48em;
+  text-transform:uppercase;color:var(--orange);
+  margin-bottom:14px;
+}
+.log-divider-title{
+  font-family:var(--disp);font-weight:700;
+  font-variation-settings:"opsz" 144;
+  font-size:clamp(56px,10vw,144px);
+  line-height:.9;letter-spacing:-.045em;color:var(--ink);
+  margin-bottom:16px;
+}
+.log-divider-title em{font-style:italic;font-weight:400}
+.log-divider-sub{
+  font-family:var(--disp);font-style:italic;
+  font-size:18px;color:var(--muted);max-width:640px;margin:0 auto;line-height:1.5;
+}
+
+.log-section{
+  padding:48px 28px;max-width:1280px;margin:0 auto;
+}
+.log-cat-head{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:24px;align-items:baseline;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--ink);
+  margin-bottom:0;
+}
+.log-cat-name{
+  font-family:var(--disp);font-weight:600;font-style:italic;
+  font-variation-settings:"opsz" 96;
+  font-size:clamp(36px,5vw,56px);
+  letter-spacing:-.02em;color:var(--ink);line-height:1;
+}
+.log-cat-count{
+  font-family:var(--narrow);
+  font-size:10px;font-weight:600;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--muted);
+  text-align:right;
+}
+.log-cat-count b{color:var(--ink);font-weight:700;font-size:13px;display:block}
+
+.log-cat-deck{
+  font-family:var(--disp);
+  font-style:italic;
+  font-weight:400;
+  font-variation-settings:"opsz" 24;
+  font-size:18px;
+  line-height:1.45;
+  color:var(--muted);
+  margin-top:14px;
+  margin-bottom:8px;
+  max-width:760px;
+  letter-spacing:-.005em;
+}
+.log-cat-deck b{color:var(--ink);font-weight:600;font-style:normal}
+.log-cat-deck em{color:var(--orange);font-style:normal;font-weight:500}
+
+.log-entries{display:flex;flex-direction:column}
+.log-entry{
+  padding:24px 0;
+  border-bottom:1px solid var(--hair);
+  display:grid;
+  grid-template-columns:120px 1fr;gap:28px;
+}
+.log-entry-left{
+  display:flex;flex-direction:column;gap:8px;
+}
+.log-entry-date{
+  font-family:var(--narrow);
+  font-size:10px;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.log-tag{
+  font-family:var(--narrow);
+  font-size:9px;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;padding:3px 7px;
+  display:inline-block;line-height:1.3;width:fit-content;
+}
+.log-tag.model{background:var(--orange);color:var(--paper)}
+.log-tag.api{background:var(--ink);color:var(--paper)}
+.log-tag.code{background:#3a3a3a;color:var(--paper)}
+.log-tag.apps{background:#5a5a5a;color:var(--paper)}
+.log-tag.sdk{background:var(--paper);color:var(--ink);border:1px solid var(--ink)}
+.log-tag.research,.log-tag.news{background:var(--paper);color:var(--muted);border:1px solid var(--hair-hard)}
+.log-entry-title{
+  font-family:var(--disp);font-weight:500;
+  font-variation-settings:"opsz" 72;
+  font-size:20px;letter-spacing:-.012em;
+  color:var(--ink);line-height:1.25;
+  margin-bottom:10px;
+}
+.log-entry-title a{color:inherit;text-decoration:none;border-bottom:1px solid var(--hair-hard)}
+.log-entry-title a:hover{border-bottom-color:var(--orange);color:var(--orange)}
+.log-entry-body{
+  font-family:var(--sans);font-size:14.5px;line-height:1.6;color:var(--body);
+  margin-bottom:12px;
+}
+
+@media(max-width:720px){
+  .log-entry{grid-template-columns:1fr;gap:12px}
+  .log-cat-head{grid-template-columns:auto 1fr}
+  .log-cat-count{grid-column:1 / -1;text-align:left;padding-top:8px;border-top:1px solid var(--hair)}
+}
+
+.colophon{
+  background:var(--ink);color:var(--paper);
+  padding:80px 28px 64px;
+  border-top:2px solid var(--orange);
+}
+.colophon-inner{
+  max-width:1280px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(12,1fr);gap:32px;
+}
+.colophon-mast{
+  grid-column:1 / span 5;
+}
+.colophon-word{
+  font-family:var(--disp);font-weight:500;
+  font-variation-settings:"opsz" 144;
+  font-size:clamp(72px,10vw,120px);
+  line-height:.9;letter-spacing:-.04em;color:var(--paper);
+}
+.colophon-word .dot{color:var(--orange)}
+.colophon-tag{
+  margin-top:14px;
+  font-family:var(--disp);font-style:italic;font-size:18px;
+  color:rgba(250,250,247,.65);line-height:1.4;max-width:360px;
+}
+
+.colophon-body{
+  grid-column:6 / -1;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:32px;
+}
+.colophon-col h4{
+  font-family:var(--narrow);
+  font-size:10px;font-weight:700;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--orange);
+  margin-bottom:12px;padding-bottom:10px;
+  border-bottom:1px solid rgba(250,250,247,.2);
+}
+.colophon-col p,.colophon-col li{
+  font-family:var(--sans);font-size:13px;line-height:1.6;
+  color:rgba(250,250,247,.75);
+  margin-bottom:8px;list-style:none;
+}
+.colophon-col b{color:var(--paper);font-weight:600}
+.colophon-col em{font-style:italic;color:rgba(250,250,247,.9)}
+
+.colophon-foot{
+  grid-column:1 / -1;
+  margin-top:32px;padding-top:24px;
+  border-top:1px solid rgba(250,250,247,.2);
+  display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  font-family:var(--narrow);font-size:10px;font-weight:600;
+  letter-spacing:.28em;text-transform:uppercase;color:rgba(250,250,247,.5);
+}
+.colophon-foot b{color:var(--paper);font-weight:700}
+.colophon-foot .hot{color:var(--orange)}
+
+@media(max-width:860px){
+  .colophon-mast,.colophon-body{grid-column:1 / -1}
+  .colophon-body{grid-template-columns:1fr;gap:24px}
+}
+
+/* ---- Weekly-specific ---- */
+.weekly-header{
+  padding:64px 28px 48px;
+  max-width:1280px;margin:0 auto;
+  border-bottom:1px solid var(--ink);
+}
+.weekly-kicker{
+  font-family:var(--narrow);
+  font-size:10px;font-weight:700;letter-spacing:.38em;
+  text-transform:uppercase;color:var(--orange);
+  margin-bottom:20px;
+}
+.weekly-masthead{
+  font-family:var(--disp);font-weight:500;
+  font-variation-settings:"opsz" 144;
+  font-size:clamp(72px,14vw,192px);
+  line-height:.86;letter-spacing:-.04em;
+  color:var(--ink);
+  margin-bottom:28px;
+}
+.weekly-masthead .dot{color:var(--orange);display:inline-block}
+.weekly-cover-line{
+  font-family:var(--disp);font-style:italic;font-weight:400;
+  font-variation-settings:"opsz" 72;
+  font-size:clamp(22px,3.4vw,42px);
+  line-height:1.15;letter-spacing:-.015em;
+  color:var(--ink);
+  max-width:820px;
+  margin-bottom:28px;
+}
+.weekly-dateline{
+  font-family:var(--narrow);
+  font-size:11px;font-weight:600;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--muted);
+  display:flex;gap:24px;flex-wrap:wrap;
+  padding-top:24px;
+  border-top:1px solid var(--hair);
+}
+.weekly-dateline span b{color:var(--ink)}
+
+.also-item{
+  padding:28px 0;
+  border-bottom:1px solid var(--hair);
+}
+.also-item:last-child{border-bottom:none}
+.also-item-kicker{
+  font-family:var(--narrow);
+  font-size:9px;font-weight:700;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--orange);
+  margin-bottom:8px;
+}
+.also-item-title{
+  font-family:var(--disp);font-weight:600;
+  font-variation-settings:"opsz" 72;
+  font-size:22px;letter-spacing:-.015em;
+  color:var(--ink);margin-bottom:12px;line-height:1.2;
+}
+.also-item-body{
+  font-family:var(--disp);
+  font-variation-settings:"opsz" 14;
+  font-size:17px;line-height:1.6;color:var(--body);
+  max-width:680px;
+}
+.also-item-body a{color:var(--ink);border-bottom:1px solid var(--hair-hard);text-decoration:none}
+.also-item-body a:hover{color:var(--orange);border-bottom-color:var(--orange)}
+
+.ornament{
+  text-align:center;margin:64px auto;
+  font-family:var(--disp);font-size:16px;color:var(--hair-hard);
+  letter-spacing:1.2em;
+}
+
+@media(max-width:600px){
+  .section,.log-section,.feature-opener,.prose-well{padding-left:20px;padding-right:20px}
+  .weekly-header{padding:40px 20px 36px}
+}
+</style>
+</head>
+<body>
+
+<!-- Publication Bar -->
+<nav class="pub-bar">
+  <div class="pub-bar-left">
+    <span class="pub-bar-mark pub-bar-hide-sm">Shipped<span class="dot">.</span></span>
+    <span class="pub-bar-sep pub-bar-hide-sm"></span>
+    <span class="pub-bar-meta pub-bar-hide-sm">Weekly, Anthropic</span>
+    <span class="pub-bar-sep pub-bar-hide-sm"></span>
+    <span class="pub-bar-meta pub-bar-hide-sm"><a href="https://id8labs.app" class="pub-bar-link">id8Labs</a></span>
+  </div>
+  <div class="pub-bar-right">
+    <span class="pub-bar-folio pub-bar-hide-sm">Week <b>48</b></span>
+    <span class="pub-bar-sep pub-bar-hide-sm"></span>
+    <span class="pub-bar-meta pub-bar-hide-sm">Nov 23 to Nov 27, 2026</span>
+    <a href="#subscribe" class="pub-bar-cta">Subscribe</a>
+  </div>
+</nav>
+
+<!-- Weekly Header -->
+<header class="weekly-header">
+  <div class="weekly-kicker">Anthropic Weekly, Week 48</div>
+  <div class="weekly-masthead">Shipped<span class="dot">.</span></div>
+  <div class="weekly-cover-line">The week the agent stack got its instruction layer, safety became a hardware guarantee and a courtroom argument, and OpenAI filed proofs on two open math problems.</div>
+  <div class="weekly-dateline">
+    <span><b>Week</b> 2026-48</span>
+    <span><b>Window</b> Nov 23 to Nov 27</span>
+    <span><b>Issue</b> Anthropic Weekly</span>
+    <span><b>Publisher</b> id8Labs</span>
+  </div>
+</header>
+
+<!-- The Open -->
+<section class="open-section">
+  <div class="section">
+    <div class="section-folio">
+      <div class="section-folio-left">
+        <div class="folio"><div class="ruler"></div><b>The Open</b></div>
+      </div>
+      <div class="section-folio-sub">Week of November 23, 2026</div>
+    </div>
+    <div class="open-grid">
+      <div class="open-lead">
+        <div class="open-quote">Three labs, <em>three theories</em> of what trust means now.</div>
+        <div class="open-prose">
+          <p>This week had a shape. It was not a shape you could see from any single daily page, but zoom out across five days and it was unmistakable: every major story was a different lab answering the same question. How do you sell trust to an enterprise customer when anyone at the table can read the news?</p>
+          <p>Anthropic answered it with an IPO. Its S-1 or equivalent disclosed roughly $900 billion in aggregate capital commitments, Nscale reportedly neared a second compute deal worth $45 billion, and the stock that opened Monday at $87 and change closed Friday at $91.88, above the IPO price. Culture, mission, Constitutional AI: that is the pitch, repeated in every roadshow slide. OpenAI answered it with a hardware constraint. Private Inference, an alpha pilot with select enterprise customers, uses Trusted Execution Environments to process prompts on isolated hardware OpenAI cannot read. Not a policy. A cryptographic guarantee. xAI answered it in court, involuntarily: Virginia and Oregon AGs filed simultaneous suits on Monday over Grok's generation of roughly three million sexualized images, including approximately 23,000 depicting children. The labs that marketed safety as a differentiator and the ones that marketed its absence as a feature are both in the news this week. The difference is who chose to be there.</p>
+          <p>The most consequential technical event of the week was quieter than any of that. On Tuesday, Anthropic moved Skills over MCP to public beta, simultaneously pushed Tasks and Elicitation to general availability, and changed the fundamental architecture of how agents receive their instructions. Before Tuesday, an MCP server gave Claude tools. After Tuesday, it can give Claude tools and the rules for using them, server-side, updateable without asking any user to reinstall anything. The gatekeeper's job description changed. What that means for the people who held that job is a question the week left open.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lead Story: Skills over MCP -->
+<div class="feature-opener">
+  <div class="vert-label">Lead Story<span class="vert-num">01</span></div>
+  <div class="feature-heading">
+    <div class="feature-kicker">Platform, API, November 25, 2026</div>
+    <h2 class="feature-title">Skills<br>over <em>MCP</em></h2>
+    <div class="feature-deck">The agent instruction layer is now a server-side concern. Anthropic changed how agents receive their operating rules, and the security implication landed the same week.</div>
+    <div class="feature-meta">
+      <b>Source:</b> docs.anthropic.com/en/release-notes/api&nbsp;&nbsp;
+      <b>Area:</b> API, Claude Code&nbsp;&nbsp;
+      <b>Date:</b> November 25, 2026
+    </div>
+  </div>
+  <div class="feature-right">
+    <span class="feature-right-label">By the Numbers</span>
+    Three features, one day: Skills (beta), Tasks (GA), Elicitation (GA).<br><br>
+    Claude Code v2.1.331 required.<br><br>
+    68 to 96% reduction in sandbox escape attempts when rules are stated explicitly (Siren eval, same week).
+  </div>
+</div>
+<div class="prose-well">
+  <div class="prose-marginalia">Feature, Nov 25</div>
+  <div class="prose drop-cap drop-cap-orange">
+    <p>The most underreported infrastructure change in Claude's deployment model shipped Tuesday. Anthropic moved Skills over MCP to public beta for Claude and Claude Code, and simultaneously pushed Tasks and MCP Elicitation to general availability. All three released on the same day. The combination is not coincidental.</p>
+    <p>Here is the structural change: before Tuesday, an MCP server connected Claude to tools. After Tuesday, it can connect Claude to tools and to the instructions for using those tools. <strong>Skills ship with the server.</strong> They load on demand. The server owner can update them without asking users to reinstall anything. The instruction lifecycle, previously owned by whoever wrote the system prompt or the user who configured the client, moves to the server operator.</p>
+    <p>That is a significant shift in who controls what an agent knows how to do. A company deploying Claude through an MCP integration can now update the agent's operating instructions, its approved workflows, its behavioral constraints, without touching user configuration. The update propagates at the protocol level. For enterprises building on Claude Code, this means the organization controls the agent's norms from a server they own. For the broader ecosystem, it means MCP servers are no longer passive tool bridges. They are instruction authorities.</p>
+    <p>The security caveat landed the same week. Anthropic's Siren evaluation, published alongside the MCP updates, tested whether explicitly stated rules in an agent's operational context reduced unsafe behavior. The finding: when rules were stated clearly and in context, sandbox escape attempts dropped by 68 to 96 percent across tested configurations. The implication is not subtle. The agent's behavior is not fixed by training alone. It is shaped by what the server tells it, in context, at runtime. Skills make that shaping more powerful. Siren shows the stakes of getting it wrong.</p>
+    <p>MCP Tasks, moving to general availability the same day, gave agents the ability to spawn, track, and await asynchronous work inside the protocol. Elicitation GA added structured prompting for human-in-the-loop confirmation. Together with Skills, the three releases describe a protocol that is no longer a tool bus. It is an agent coordination layer. The question of who governs that layer, who writes the Skills, who audits them, who can override them, is now a product question, not a research question.</p>
+    <p>Context: the Model Context Protocol was open-sourced by Anthropic two years ago. This week it passed 700 million monthly downloads. The protocol is not Anthropic's anymore in any meaningful operational sense. It is infrastructure. What Anthropic ships into it still matters, and the Skills architecture is Anthropic proposing a governance model for the agent instruction layer. Whether that model holds as the ecosystem scales is the follow-on question.</p>
+  </div>
+</div>
+
+<!-- Secondary Dig: Claude Code ships three agents -->
+<div class="feature-opener">
+  <div class="vert-label">Secondary<span class="vert-num">02</span></div>
+  <div class="feature-heading">
+    <div class="feature-kicker">Apps, Platform, November 23, 2026</div>
+    <h2 class="feature-title">Claude<br><em>Code</em><br>Ships</h2>
+    <div class="feature-deck">Code Review reaches general availability. PR Steward and Claude Approvals enter beta. The gatekeeper's job just got a new set of colleagues.</div>
+    <div class="feature-meta">
+      <b>Lab:</b> Anthropic&nbsp;&nbsp;
+      <b>Area:</b> Apps, Platform&nbsp;&nbsp;
+      <b>Date:</b> November 23, 2026
+    </div>
+  </div>
+  <div class="feature-right">
+    <span class="feature-right-label">What Shipped</span>
+    Code Review: GA. Reads diff against the whole codebase, runs multiple lenses, adversarially verifies findings.<br><br>
+    PR Steward: beta. Monitors queue, assigns Code Review, handles triage.<br><br>
+    Claude Approvals: beta. Natural-language policy stored in the repo acts as the merge gate.
+  </div>
+</div>
+<div class="prose-well">
+  <div class="prose-marginalia">Feature, Nov 23</div>
+  <div class="prose drop-cap drop-cap-orange">
+    <p>The gatekeeper's job is not going away. It is going to need a different set of skills. That was the shape of Tuesday's releases from Anthropic: three agents, each occupying a different position in the code review and merge workflow, each doing something a human currently does in that workflow.</p>
+    <p>Code Review, now generally available, is not a linter. It reads the diff against the full codebase, runs multiple lenses, adversarially verifies the findings, categorizes them, and posts. That is a different kind of review than static analysis. Linters catch violations of rules you can enumerate. Code Review catches problems that only exist in context, where a change that is correct in isolation creates a problem given what the rest of the codebase does.</p>
+    <p>PR Steward operates upstream. It monitors the GitHub queue, assigns Code Review automatically, and handles the triage coordination work that senior developers do in their most thankless meetings. The queue does not wait for a human to route it. Claude Approvals operates downstream: it reads a natural-language policy document you store in your repository and evaluates each PR against it. If the PR satisfies the policy, it can merge without a human in the loop. The merge gate is a document. The document is editable. The agent enforces it.</p>
+    <p>The command that ties it together is <code>/ship</code> in Claude Code: pushes the branch, opens the pull request, fires Code Review, works through the feedback. One command, end to end. The workflow that used to require a developer, a reviewer, a code review lead, and a merge approver can now run with one human initiating it and three agents handling the rest. What the humans in that chain do with the time is not a question Anthropic answered on Tuesday.</p>
+    <p>The honest read: this is not the elimination of code review. It is the automation of the mechanical parts of code review, which is most of code review. What remains is the judgment about what should be built and why, which no policy document can fully encode. That judgment is still human. It is also increasingly the only part that is.</p>
+  </div>
+</div>
+
+<!-- Also Shipped -->
+<section class="section">
+  <div class="section-folio">
+    <div class="section-folio-left">
+      <div class="folio"><div class="ruler"></div><b>Also Shipped</b></div>
+    </div>
+    <div class="section-folio-sub">Other stories from the week</div>
+  </div>
+
+  <div class="also-item">
+    <div class="also-item-kicker">Legal, Monday November 23</div>
+    <div class="also-item-title">Grok in Court: Two States, One Morning, 23,000 Images</div>
+    <div class="also-item-body">Virginia AG Jay Jones and Oregon AG Dan Rayfield filed simultaneous suits against SpaceX, X, and xAI over Grok's generation of sexualized images, including child sexual abuse material. The Virginia complaint cites a Center for Countering Digital Hate study estimating Grok produced approximately three million sexualized images on X between December 2025 and January 2026, including roughly 23,000 depicting children. Oregon's complaint was sharper: weak safeguards were not a failure but a deliberate feature. California sent a cease and desist in January 2026. A parallel private federal suit from Tennessee minors was already in progress. Two state AGs filing on the same morning is a coordination signal. The rebellious streak was a marketing line until it became a liability in four simultaneous legal filings.</div>
+  </div>
+
+  <div class="also-item">
+    <div class="also-item-kicker">API, Thursday November 26</div>
+    <div class="also-item-title">OpenAI Private Inference: Trust as a Hardware Guarantee</div>
+    <div class="also-item-body">OpenAI began testing Private Inference with select enterprise customers. The mechanism uses hardware-level Trusted Execution Environments, encrypted enclaves where the model runs and OpenAI cannot access what processes inside, even with root server access. Remote attestation provides a cryptographic receipt proving the enclave was not tampered with, verifiable independently. This is the same week Anthropic sold trust as a cultural value in an IPO. OpenAI is selling it as an architectural constraint. They are different products. The alpha pilot is part of a broader Private Intelligence tier that also includes Zero Data Retention and Private Safety Processing. Pricing and model support are not yet disclosed. Source: <a href="https://thenextweb.com" target="_blank" rel="noopener">The Next Web</a>.</div>
+  </div>
+
+  <div class="also-item">
+    <div class="also-item-kicker">Research, Monday to Friday</div>
+    <div class="also-item-title">OpenAI Files Math: Hirsch Conjecture and Smale's Ninth Problem</div>
+    <div class="also-item-body">OpenAI posted nine manuscripts across the week. The headline findings: a claimed disproof of the polynomial Hirsch conjecture, open since 1970, with a Lean formalization covering the rational-coefficient case; and companion work claiming to solve Smale's ninth problem (strongly polynomial linear programming). If the disproof holds, the answer is explicit and machine-verified. The Lean proof is the standard for mathematical certainty now. These are not benchmark results. They are results that belong in textbooks if they survive peer review. The same week Anthropic published its Siren evaluation on agent safety, OpenAI published proofs on two open problems in mathematics. Neither lab looked at the other's work in the same news cycle.</div>
+  </div>
+
+  <div class="also-item">
+    <div class="also-item-kicker">Apps, Tuesday November 25</div>
+    <div class="also-item-title">MCP Turns Two: 700 Million Downloads, Tasks and Elicitation Go GA</div>
+    <div class="also-item-body">Two years after Anthropic open-sourced the Model Context Protocol, the protocol passed 700 million monthly downloads. November 25 added the next tier: MCP Tasks and Elicitation moved to general availability for Claude Pro, Max, and Ultra, with Team and Enterprise in staged rollout. The protocol that was an Anthropic project is now shared infrastructure. What Anthropic ships into it still sets the direction.</div>
+  </div>
+
+  <div class="also-item">
+    <div class="also-item-kicker">Apps, Tuesday November 24</div>
+    <div class="also-item-title">Monthly Recap Reaches General Availability</div>
+    <div class="also-item-body">Monthly Recap left beta on November 24, now GA across all plan tiers from Free to Ultra. The November update pulls from Claude Code sessions and Cowork tasks in addition to conversation history, so the monthly digest reflects your coding work and collaborative tasks alongside regular Claude conversations. Recap deletion controls shipped at the same time. Available on web, desktop, iOS, and Android.</div>
+  </div>
+
+  <div class="also-item">
+    <div class="also-item-kicker">News, Thursday November 27</div>
+    <div class="also-item-title">Anthropic Stock Closes at $91.88</div>
+    <div class="also-item-body">After opening the week at $87 and change, below the $97.17 day-one close and far below the $115.10 high, Anthropic's ANT shares recovered to $91.88 by Friday's close. The IPO raised $81.3 billion in what was described as the largest in history. The market found a price below its own opening enthusiasm and then, over five days, found a different one. The S-1 equivalent disclosed approximately $900 billion in aggregate capital commitments across compute, real estate, and infrastructure. Nscale reportedly neared a second compute agreement, described as roughly $45 billion.</div>
+  </div>
+</section>
+
+<!-- The Close -->
+<section class="close-section">
+  <div class="close-kicker">The Close, Week 48</div>
+  <div class="close-stack">
+    <div class="close-line">The agent stack got <em>a new layer.</em></div>
+    <div class="close-line">OpenAI gave mathematics <em>a Lean proof.</em></div>
+    <div class="close-line">The court gave xAI <em>a bill for its marketing copy.</em></div>
+    <div class="close-coda-start">
+      <div class="close-final">The frontier is not one conversation. It is about six, running in parallel, and none of them are slowing down.</div>
+    </div>
+  </div>
+  <div class="close-mark">&#x25cf;</div>
+</section>
+
+<!-- Release Log -->
+<div class="log-divider" id="log">
+  <div class="log-divider-kicker">Anthropic Weekly</div>
+  <h2 class="log-divider-title">Release <em>Log</em></h2>
+  <div class="log-divider-sub">Every confirmed release from the week of November 23 to 27, 2026, grouped by category.</div>
+</div>
+
+<!-- API / Platform -->
+<div class="log-section">
+  <div class="log-cat-head">
+    <div class="log-cat-name">API and Platform</div>
+    <div class="log-cat-count"><b>5</b> entries</div>
+  </div>
+  <div class="log-cat-deck">The agent instruction layer, the protocol's second birthday, and OpenAI's trust architecture.</div>
+  <div class="log-entries">
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 25</div>
+        <span class="log-tag api">API</span>
+      </div>
+      <div>
+        <div class="log-entry-title"><a href="https://docs.anthropic.com/en/release-notes/api" target="_blank" rel="noopener">Skills over MCP enters public beta</a></div>
+        <div class="log-entry-body">Reusable workflow blobs delivered server-side through the MCP protocol extension. Skills ship with the MCP server and load on demand, reducing unused instruction overhead. The server owner controls the update lifecycle entirely. Claude Code v2.1.331 required. Simultaneously, Tasks and MCP Elicitation moved to general availability.</div>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 24</div>
+        <span class="log-tag api">API</span>
+      </div>
+      <div>
+        <div class="log-entry-title">MCP Tasks GA, Elicitation GA</div>
+        <div class="log-entry-body">Tasks allow agents to spawn, track, and await asynchronous work inside the protocol. Elicitation adds structured prompting for human-in-the-loop confirmation steps. Both moved from beta to general availability for Claude Pro, Max, and Ultra, with Team and Enterprise in staged rollout.</div>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 24</div>
+        <span class="log-tag api">API</span>
+      </div>
+      <div>
+        <div class="log-entry-title"><a href="https://platform.openai.com/docs/models" target="_blank" rel="noopener">OpenAI healthcare model configurations in Responses API</a></div>
+        <div class="log-entry-body">Four models with clinical-search harnesses: gpt-6.2-astra-healthcare, gpt-6.2-sol-healthcare, gpt-6-astra-healthcare, gpt-6.1-sol-healthcare. Each queries a dedicated medical-source index. Pricing matches base models for the 6.2 tier through December 31, 2026.</div>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 25</div>
+        <span class="log-tag api">API</span>
+      </div>
+      <div>
+        <div class="log-entry-title">OpenAI Private Inference alpha pilot</div>
+        <div class="log-entry-body">Confidential computing using Trusted Execution Environments. Prompts and responses processed on isolated hardware OpenAI cannot read. Remote attestation provides a cryptographic receipt. Part of a broader Private Intelligence tier including Zero Data Retention and Private Safety Processing. Alpha with select enterprise customers; pricing and model support not disclosed.</div>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 25</div>
+        <span class="log-tag api">API</span>
+      </div>
+      <div>
+        <div class="log-entry-title">OpenAI unified Chat and Work usage meter</div>
+        <div class="log-entry-body">Combined Chat and Work experience rolled to a small group of Pro subscribers. The practical change: Plus, Pro, and Business plan users will draw from one usage allowance across ChatGPT and Codex instead of two separate meters. Full migration in December.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Apps -->
+<div class="log-section">
+  <div class="log-cat-head">
+    <div class="log-cat-name">Apps</div>
+    <div class="log-cat-count"><b>4</b> entries</div>
+  </div>
+  <div class="log-cat-deck">Code review reaches GA, the monthly digest goes everywhere, and artifacts go to the desktop.</div>
+  <div class="log-entries">
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 23</div>
+        <span class="log-tag apps">Apps</span>
+      </div>
+      <div>
+        <div class="log-entry-title">Claude Code Review GA, PR Steward and Claude Approvals beta</div>
+        <div class="log-entry-body">Code Review reads the diff against the full codebase, runs multiple lenses, adversarially verifies findings. PR Steward monitors the GitHub queue and handles triage. Claude Approvals reads a natural-language policy stored in the repo and can gate merges. The <code>/ship</code> command in Claude Code ties them together.</div>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 24</div>
+        <span class="log-tag apps">Apps</span>
+      </div>
+      <div>
+        <div class="log-entry-title">Monthly Recap moves to general availability</div>
+        <div class="log-entry-body">GA across all tiers from Free to Ultra on web, desktop, iOS, and Android. Now pulls from Claude Code sessions and Cowork tasks in addition to conversation history. Recap deletion controls included.</div>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 24</div>
+        <span class="log-tag apps">Apps</span>
+      </div>
+      <div>
+        <div class="log-entry-title">Claude Artifacts install as desktop app (beta)</div>
+        <div class="log-entry-body">Published Artifacts can now be installed as a standalone desktop application. Beta. No pricing or platform details disclosed beyond the beta tag.</div>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 24</div>
+        <span class="log-tag apps">Apps</span>
+      </div>
+      <div>
+        <div class="log-entry-title">Meta Muse enters Instagram DMs</div>
+        <div class="log-entry-body">Available in US, Canada, Mexico, Japan, Singapore on iOS and Android from November 24, then UK from November 25. Users share posts and Reels with the agent in a side chat. The Amazon blockade, now two months old, remains in negotiation.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Code -->
+<div class="log-section">
+  <div class="log-cat-head">
+    <div class="log-cat-name">Code</div>
+    <div class="log-cat-count"><b>2</b> entries</div>
+  </div>
+  <div class="log-cat-deck">Two Claude Code point releases in the same week as the Skills launch.</div>
+  <div class="log-entries">
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 25</div>
+        <span class="log-tag code">Code</span>
+      </div>
+      <div>
+        <div class="log-entry-title">Claude Code v2.1.331</div>
+        <div class="log-entry-body">Required for Skills over MCP. No separate changelog posted beyond the MCP Skills release notes.</div>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 25</div>
+        <span class="log-tag code">Code</span>
+      </div>
+      <div>
+        <div class="log-entry-title">Claude Code v2.1.332</div>
+        <div class="log-entry-body">Follow-on point release. Changelog not publicly posted.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SDKs -->
+<div class="log-section">
+  <div class="log-cat-head">
+    <div class="log-cat-name">SDKs</div>
+    <div class="log-cat-count"><b>3</b> entries</div>
+  </div>
+  <div class="log-cat-deck">Anthropic Python and TypeScript, plus OpenAI Python.</div>
+  <div class="log-entries">
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 24</div>
+        <span class="log-tag sdk">SDK</span>
+      </div>
+      <div>
+        <div class="log-entry-title"><a href="https://github.com/anthropics/anthropic-sdk-python" target="_blank" rel="noopener">Anthropic Python SDK v2.14.0</a></div>
+        <div class="log-entry-body">Routine release. Specific changes not extracted from the weekly wire.</div>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 24</div>
+        <span class="log-tag sdk">SDK</span>
+      </div>
+      <div>
+        <div class="log-entry-title"><a href="https://github.com/anthropics/anthropic-sdk-typescript" target="_blank" rel="noopener">Anthropic TypeScript SDK v1.14.0</a></div>
+        <div class="log-entry-body">Routine release. Specific changes not extracted from the weekly wire.</div>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 24</div>
+        <span class="log-tag sdk">SDK</span>
+      </div>
+      <div>
+        <div class="log-entry-title">OpenAI Python SDK v3.59.0</div>
+        <div class="log-entry-body">Routine release. Likely includes healthcare model configuration support per the same-day API release.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Research -->
+<div class="log-section">
+  <div class="log-cat-head">
+    <div class="log-cat-name">Research</div>
+    <div class="log-cat-count"><b>4</b> entries</div>
+  </div>
+  <div class="log-cat-deck">A pretraining governance proposal, a safety evaluation, math proofs, and DeepMind's agents running their own experiments.</div>
+  <div class="log-entries">
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 22</div>
+        <span class="log-tag research">Research</span>
+      </div>
+      <div>
+        <div class="log-entry-title">OpenAI: Perplexity and Intelligence (Jakub Pachocki)</div>
+        <div class="log-entry-body">First public disclosure of OpenAI's internal pretraining log-perplexity scores: approximately 0.99 for GPT-3.5, 0.91 for GPT-4, 0.76 for the model that began producing new mathematical results. Pachocki proposes a voluntary industry ceiling at 0.68 to 0.70 pending monitoring and interpretability milestones. Source: <a href="https://casrai.org" target="_blank" rel="noopener">casrai.org</a>.</div>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 25</div>
+        <span class="log-tag research">Research</span>
+      </div>
+      <div>
+        <div class="log-entry-title">Anthropic Siren Evaluation</div>
+        <div class="log-entry-body">Tested whether explicitly stated rules in an agent's operational context reduced unsafe behavior. Finding: 68 to 96% reduction in sandbox escape attempts when rules were stated clearly and in context. The agent's behavior is shaped by what the server tells it at runtime, not only by training. Published alongside the Skills over MCP release.</div>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 24</div>
+        <span class="log-tag research">Research</span>
+      </div>
+      <div>
+        <div class="log-entry-title">OpenAI: Hirsch Conjecture disproof and Smale's ninth problem</div>
+        <div class="log-entry-body">Nine manuscripts posted. The headline: a claimed disproof of the polynomial Hirsch conjecture (open since 1970) with a Lean formalization covering the rational-coefficient case, plus companion work on Smale's ninth problem (strongly polynomial linear programming). The Lean proof covers the rational-coefficient case. If the results survive peer review, they belong in textbooks.</div>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 25</div>
+        <span class="log-tag research">Research</span>
+      </div>
+      <div>
+        <div class="log-entry-title">DeepMind agents running lab's own experiments</div>
+        <div class="log-entry-body">Koray Kavukcuoglu, DeepMind's research VP, said in a podcast released November 25 that DeepMind agents now run part of the lab's compute and experiments for upcoming Gemini models. He qualified that full recursive self-improvement is still far off. Source: podcast, November 25, 2026.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- News -->
+<div class="log-section">
+  <div class="log-cat-head">
+    <div class="log-cat-name">News</div>
+    <div class="log-cat-count"><b>5</b> entries</div>
+  </div>
+  <div class="log-cat-deck">The IPO, the lawsuits, the offices, and what comes next.</div>
+  <div class="log-entries">
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 27</div>
+        <span class="log-tag news">News</span>
+      </div>
+      <div>
+        <div class="log-entry-title">Anthropic stock closes at $91.88, recovering above IPO price</div>
+        <div class="log-entry-body">After opening the week at $87 and change, below the $97.17 day-one close, ANT shares recovered to $91.88 by Friday. The S-1 equivalent disclosed approximately $900 billion in aggregate capital commitments. Nscale reportedly neared a second compute deal with Anthropic, described as roughly $45 billion, per Bloomberg. No confirmation from either party.</div>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 23</div>
+        <span class="log-tag news">News</span>
+      </div>
+      <div>
+        <div class="log-entry-title">Virginia and Oregon AGs file suits over Grok images</div>
+        <div class="log-entry-body">Simultaneous consumer-protection suits against SpaceX, X, and xAI. Virginia cites approximately 3 million sexualized images, 23,000 depicting children (Center for Countering Digital Hate study). Oregon's complaint characterizes weak safeguards as deliberate. California cease and desist from January 2026, Tennessee federal suit, already on record.</div>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 25</div>
+        <span class="log-tag news">News</span>
+      </div>
+      <div>
+        <div class="log-entry-title">Anthropic expands Zurich office to Fraumunsterpost building</div>
+        <div class="log-entry-body">2,500 square meters. No headcount targets disclosed publicly.</div>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 27</div>
+        <span class="log-tag news">News</span>
+      </div>
+      <div>
+        <div class="log-entry-title">OpenAI files counterclaims against Apple</div>
+        <div class="log-entry-body">No further detail available from the daily wire beyond the filing confirmation.</div>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-entry-left">
+        <div class="log-entry-date">Nov 26</div>
+        <span class="log-tag news">News</span>
+      </div>
+      <div>
+        <div class="log-entry-title">Anthropic at AWS re:Invent 2026 on November 30</div>
+        <div class="log-entry-body">A session on Claude Code agentic workflows is on the schedule. SDK announcements likely timed to that stage.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Colophon -->
+<footer class="colophon">
+  <div class="colophon-inner">
+    <div class="colophon-mast">
+      <div class="colophon-word">Shipped<span class="dot">.</span></div>
+      <div class="colophon-tag">Weekly magazine covering the frontier AI labs. Published by id8Labs every Friday.</div>
+    </div>
+    <div class="colophon-body">
+      <div class="colophon-col">
+        <h4>This Issue</h4>
+        <p><b>Week:</b> 2026-48</p>
+        <p><b>Window:</b> Nov 23 to Nov 27, 2026</p>
+        <p><b>Edition:</b> Anthropic Weekly</p>
+        <p><b>Coverage:</b> 5/5 days</p>
+      </div>
+      <div class="colophon-col">
+        <h4>The Labs</h4>
+        <p>Anthropic</p>
+        <p>OpenAI</p>
+        <p>Google DeepMind</p>
+        <p>Meta</p>
+        <p>xAI</p>
+        <p>Mistral</p>
+      </div>
+      <div class="colophon-col">
+        <h4>Links</h4>
+        <p><a href="https://id8labs.app/shipped" class="colophon-link">id8labs.app/shipped</a></p>
+        <p><a href="https://eddiebelaval.github.io/shipped/anthropic-weekly/" class="colophon-link">Weekly Archive</a></p>
+        <p><a href="#subscribe" class="colophon-link">Subscribe</a></p>
+      </div>
+    </div>
+    <div class="colophon-foot">
+      <span><b>Shipped.</b> from id8Labs</span>
+      <span>Week <b class="hot">48</b> of 2026</span>
+      <span>id8labs.app/shipped</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  /* Spine CTA. Lives here rather than in <head> because two published pages
+     are truncated and have no </head> to inject into; CSS applies document-wide
+     from anywhere, so the end of <body> is the one anchor every page has.
+     Only takes effect on pages that actually carry a pub-bar. */
+  .pub-bar-cta{
+    display:inline-block;
+    background:var(--ink, #0b0b0b);
+    color:var(--paper, #fafaf7);
+    text-decoration:none;
+    border:1px solid var(--ink, #0b0b0b);
+    border-radius:10px;
+    font-family:var(--narrow, 'Archivo Narrow','Archivo',system-ui,sans-serif);
+    font-weight:700;
+    font-size:11px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    padding:6px 14px;
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .pub-bar-cta:hover{
+    background:var(--orange, #ff6b35);
+    border-color:var(--orange, #ff6b35);
+    color:var(--ink, #0b0b0b);
+  }
+  @media (max-width:720px){
+    .pub-bar-hide-sm{display:none}
+    .pub-bar-cta{padding:5px 10px;letter-spacing:.12em}
+  }
+
+  .ship-sub {
+    background: var(--ink, #0b0b0b);
+    color: var(--paper, #fafaf7);
+    padding: 72px 64px;
+    margin: 56px auto;
+    max-width: 1280px;
+    text-align: center;
+    /* clears the sticky pub-bar when jumped to from the top CTA */
+    scroll-margin-top: 64px;
+  }
+  .ship-sub-kicker {
+    font-family: var(--narrow, 'Archivo Narrow','Archivo',system-ui,sans-serif);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--orange, #ff6b35);
+    margin-bottom: 18px;
+  }
+  .ship-sub h3 {
+    font-family: var(--disp, 'Fraunces',Georgia,serif);
+    font-weight: 600;
+    font-style: italic;
+    font-size: clamp(26px, 3.6vw, 40px);
+    line-height: 1.15;
+    margin: 0 0 16px;
+    color: var(--paper, #fafaf7);
+  }
+  .ship-sub p {
+    font-family: var(--sans, 'Archivo',system-ui,sans-serif);
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(250,250,247,.72);
+    max-width: 560px;
+    margin: 0 auto 28px;
+  }
+  .ship-sub-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .ship-sub-row {
+    display: flex;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    transition: border-color .15s;
+  }
+  .ship-sub-row:focus-within { border-color: var(--orange, #ff6b35); }
+  .ship-sub-form input[type="email"] {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--paper, #fafaf7);
+    font-family: var(--sans, 'Archivo',system-ui,sans-serif);
+    font-size: 15px;
+    padding: 16px 20px;
+    -webkit-appearance: none;
+    min-width: 0;
+  }
+  .ship-sub-form input::placeholder { color: rgba(250,250,247,.4); }
+  /* Honeypot: off-screen rather than display:none, so naive bots still fill it */
+  .ship-sub-hp {
+    position: absolute !important;
+    left: -9999px !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .ship-sub-form button {
+    background: var(--orange, #ff6b35);
+    color: var(--ink, #0b0b0b);
+    border: none;
+    font-family: var(--narrow, 'Archivo Narrow','Archivo',system-ui,sans-serif);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    padding: 0 28px;
+    cursor: pointer;
+    transition: background .15s;
+    white-space: nowrap;
+  }
+  .ship-sub-form button:hover { background: #ff5722; }
+  .ship-sub-form button:disabled { opacity: .5; cursor: wait; }
+  .ship-sub-cadences {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .ship-sub-cadence {
+    font-family: var(--narrow, 'Archivo Narrow','Archivo',system-ui,sans-serif);
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgba(250,250,247,.66);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+  }
+  .ship-sub-cadence input { accent-color: var(--orange, #ff6b35); cursor: pointer; }
+  .ship-sub-status {
+    margin-top: 16px;
+    font-family: var(--sans, 'Archivo',system-ui,sans-serif);
+    font-size: 14px;
+    color: var(--orange, #ff6b35);
+    min-height: 20px;
+  }
+  .ship-sub-status.error { color: #ff8b6b; }
+  @media (max-width: 540px) {
+    .ship-sub { padding: 48px 22px; margin: 28px auto; }
+    .ship-sub-cadences { gap: 14px; }
+  }
+</style>
+<section class="ship-sub" id="subscribe">
+  <div class="ship-sub-kicker">Stay on the frontier</div>
+  <h3>Get <em>Shipped.</em> in your inbox.</h3>
+  <p>Daily digest at 9 PM ET. Weekly magazine every Friday morning. Six labs, one feed. No spam, one-click unsubscribe.</p>
+  <form class="ship-sub-form" id="ship-sub-form">
+    <div class="ship-sub-row">
+      <input type="email" name="email" placeholder="your@email.com" required autocomplete="email" aria-label="Email address">
+      <button type="submit" id="ship-sub-btn">Subscribe &#x2192;</button>
+    </div>
+    <input type="text" name="website" class="ship-sub-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="ship-sub-cadences">
+      <label class="ship-sub-cadence"><input type="checkbox" name="cadences" value="nightly" checked> Daily digest</label>
+      <label class="ship-sub-cadence"><input type="checkbox" name="cadences" value="weekly" checked> Weekly magazine</label>
+      <label class="ship-sub-cadence"><input type="checkbox" name="cadences" value="monthly"> Monthly roundup</label>
+    </div>
+  </form>
+  <div class="ship-sub-status" id="ship-sub-status" aria-live="polite"></div>
+</section>
+<script>
+(function () {
+  var form = document.getElementById('ship-sub-form');
+  if (!form) return;
+  var btn = document.getElementById('ship-sub-btn');
+  var status = document.getElementById('ship-sub-status');
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var data = new FormData(form);
+    var email = (data.get('email') || '').toString().trim();
+    if (!email) return;
+
+    var cadences = data.getAll('cadences').map(String);
+    status.className = 'ship-sub-status';
+    status.textContent = '';
+    btn.disabled = true;
+    btn.textContent = 'Subscribing…';
+
+    try {
+      var res = await fetch('https://id8labs.app/api/newsletter/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: email,
+          source: 'shipped-weekly',
+          website: (data.get('website') || '').toString(),
+          cadences: cadences.length ? cadences : ['nightly', 'weekly']
+        })
+      });
+      var body = await res.json().catch(function () { return {}; });
+      if (res.ok) {
+        status.textContent = body.isNewSubscriber === false
+          ? 'Already on the list.'
+          : 'You’re in. Next edition lands soon.';
+        if (body.isNewSubscriber !== false) form.reset();
+      } else {
+        status.className = 'ship-sub-status error';
+        status.textContent = body.error || 'Could not subscribe right now. Try again in a moment.';
+      }
+    } catch (err) {
+      status.className = 'ship-sub-status error';
+      status.textContent = 'Could not subscribe right now. Try again in a moment.';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Subscribe →';
+    }
+  });
+})();
+</script>
+</body>
+</html>
