@@ -2,21 +2,24 @@
 #
 # Shipped. — daily-pages branch sweep.
 #
-# Four jobs, one worktree, one commit, one push (two pushes to the same branch
+# Five jobs, one worktree, one commit, one push (two pushes to the same branch
 # from two launchd jobs would race):
-#   1. every published page carries the subscribe block
-#   2. index.html is regenerated from the branch, so every page is reachable
-#   3. every daily/weekly/monthly page names a share image (backfill-og.py);
+#   1. restore paper versions overwritten by cloud routines (restore-paper.py)
+#   2. every published page carries the subscribe block
+#   3. index.html is regenerated from the branch, so every page is reachable
+#   4. every daily/weekly/monthly page names a share image (backfill-og.py);
 #      the routines declared summary_large_image with no image (2026-09-29)
-#   4. every live-text "Shipped." wordmark is the locked wordmark (inline SVG,
+#   5. every live-text "Shipped." wordmark is the locked wordmark (inline SVG,
 #      backfill-wordmark.py); the routines improvised ~35 markups (2026-09-30)
 #
 # Three separate cloud routines publish to the daily-pages branch (nightly,
-# weekly Fri, monthly 1st), each rendering HTML from its own prompt. Relying on
-# all three to paste the subscribe block correctly, forever, is the same bet the
-# repo already lost once: see pipeline/DAILY-ROUTINE-PROMPT.md, "the generator
-# is the prompt" — instructions that live only in repo files do not reach the
-# routines, and instructions that live only in prompts drift apart.
+# weekly Sun 7AM, monthly 1st), each rendering HTML from its own prompt. These
+# routines are EXTERNAL (they run on claude.ai, not in this repo) and cannot be
+# guarded from within the repo. Relying on all three to paste the subscribe block
+# correctly, forever, is the same bet the repo already lost once: see
+# pipeline/DAILY-ROUTINE-PROMPT.md, "the generator is the prompt" — instructions
+# that live only in repo files do not reach the routines, and instructions that
+# live only in prompts drift apart.
 #
 # So the block is enforced at the branch instead of at each generator. Every
 # published page gets checked; anything missing the form gets it. Deterministic,
@@ -70,12 +73,19 @@ rm -rf "$WT"
 git worktree add -q --detach "$WT" origin/daily-pages 2>>"$LOG" || die "worktree add failed"
 
 if [ "$DRY_RUN" -eq 1 ]; then
+  python3 "$SHIPPED/pipeline/scripts/restore-paper.py" "$WT" --dry-run | tee -a "$LOG"
   python3 "$SHIPPED/pipeline/scripts/backfill-subscribe.py" "$WT" --dry-run | tee -a "$LOG"
   python3 "$SHIPPED/pipeline/scripts/build-archive-index.py" "$WT" --dry-run | tee -a "$LOG"
   python3 "$SHIPPED/pipeline/scripts/backfill-og.py" "$WT" --dry-run | tee -a "$LOG"
   python3 "$SHIPPED/pipeline/scripts/backfill-wordmark.py" "$WT" --dry-run | tee -a "$LOG"
   exit 0
 fi
+
+# Restore paper versions first: if a cloud routine overwrote the Edition Desk's
+# paper version with an old-layout page, restore the paper version before any
+# other processing. This prevents the nine-day outage of 2026-12-01 to 12-10.
+RESTORE="$(python3 "$SHIPPED/pipeline/scripts/restore-paper.py" "$WT")" || die "restore-paper failed: $RESTORE"
+log "$RESTORE"
 
 OUT="$(python3 "$SHIPPED/pipeline/scripts/backfill-subscribe.py" "$WT")" || die "backfill failed: $OUT"
 log "$OUT"
@@ -107,7 +117,7 @@ COUNT="$(git status --porcelain | wc -l | tr -d ' ')"
 git add -A
 git -c user.name="Shipped. bot" -c user.email="eb@id8labs.tech" \
   commit -q -m "chore(pages): branch sweep, $COUNT file(s) updated" \
-  -m "ensure-subscribe.sh: subscribe block enforced on every published page, index.html regenerated from the branch so every page stays reachable, every edition names its share image, and every page draws the locked wordmark." \
+  -m "ensure-subscribe.sh: paper versions restored if overwritten by routines, subscribe block enforced on every published page, index.html regenerated from the branch so every page stays reachable, every edition names its share image, and every page draws the locked wordmark." \
   2>>"$LOG" || die "commit failed"
 
 # HEAD is detached at the fetched tip, so this pushes exactly what we patched.

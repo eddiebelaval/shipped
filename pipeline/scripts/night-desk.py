@@ -154,12 +154,18 @@ def check_presence(pg, today):
 
 
 def last_due_friday(now):
-    """The most recent Friday whose weekly should exist by now. The weekly routine
-    fires Friday 22:00 ET; give it until 22:40 before counting that Friday."""
+    """The most recent Friday whose weekly should exist by now.
+
+    The weekly routine moved to Sunday 7:00 AM ET on 2026-11-04 (was Friday 22:00).
+    It covers the week ending the previous Friday. Give it until 7:40 AM Sunday
+    before counting that week as due.
+    """
     d = now.date()
     back = (d.weekday() - 4) % 7          # days since the last Friday (0 on a Friday)
     friday = d - timedelta(days=back)
-    if back == 0 and (now.hour, now.minute) < (22, 40):
+    # The weekly is published Sunday 7 AM. If we're on Sunday before 7:40 AM,
+    # the last due weekly is from two Fridays ago (the routine hasn't run yet).
+    if d.weekday() == 6 and (now.hour, now.minute) < (7, 40):
         friday -= timedelta(days=7)
     return friday
 
@@ -174,7 +180,7 @@ def check_weekly(pg, today):
         record("weekly", "OK", f"weekly {stem} (week ending {friday}) is on the branch")
     else:
         record("weekly", "ESCALATE",
-               f"no weekly {stem} (week ending {friday}). the Friday 22:00 ET routine "
+               f"no weekly {stem} (week ending {friday}). the Sunday 7:00 AM ET routine "
                "did not publish (claude.ai/code/routines/trig_011aW3YwQpj2oS9joyjyTxwQ)")
 
 
