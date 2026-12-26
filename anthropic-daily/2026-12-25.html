@@ -1497,7 +1497,7 @@ body::before{
     
   </header>
 
-  
+  <figure class="pf-fig pf-cover pf-band"><picture><source media="(min-width: 760px)" srcset="img/2026-12-25/lead-halftone.png"><img src="img/2026-12-25/lead-atkinson.png" alt="A marine sandglass."></picture><figcaption class="pf-cap">A marine sandglass, an instrument for measuring time at sea. <i>Unknown, CC BY 2.5.</i></figcaption></figure>
   <div class="pf-grid">
     <article id="front-lead">
       
@@ -1517,7 +1517,7 @@ body::before{
         <a class="pf-jump" href="#also">Continued inside</a>
       </div>
       <div class="pf-story">
-        
+        <figure class="pf-fig "><img src="img/2026-12-25/story-2-atkinson.png" alt="A hand-operated railway switch beside the tracks at Mielec station." loading="lazy"><figcaption class="pf-cap">A hand-operated railway switch at Mielec station, on the Łódź, Dębica line in Poland. <i>PIVISO, CC0.</i></figcaption></figure>
         <h3>Claude Code 2.1.354 Moves Your Defaults for You</h3>
         <div class="pf-sm"><p>The CLI changelog entry that adds both models also moves things. Saved Opus 5.5 and Sonnet 5.5 picks migrate to 5.6, effort starts at medium on the new models, and a level you saved for the old ones does not carry over. On Enterprise plans the new models are off until an admin turns them on.</p></div>
         <a class="pf-jump" href="#also">Continued inside</a>
@@ -1583,8 +1583,8 @@ body::before{
 </div>
 
 <div class="prose-well">
-  <div class="prose drop-cap drop-cap-orange">
-    <p><strong>Anthropic ran the pilot on its own newest model, counted the damage, and published the number: about 98 percent less capabilities work.</strong></p>
+  <div class="prose"><figure class="pf-fig pf-jumpfig"><picture><source media="(min-width: 760px)" srcset="img/2026-12-25/lead-halftone.png"><img src="img/2026-12-25/lead-atkinson.png" alt="A marine sandglass."></picture><figcaption class="pf-cap">A marine sandglass, an instrument for measuring time at sea. <i>Unknown, CC BY 2.5.</i></figcaption></figure>
+    <p class="drop-cap drop-cap-orange"><strong>Anthropic ran the pilot on its own newest model, counted the damage, and published the number: about 98 percent less capabilities work.</strong></p>
     <p>On December 21 Anthropic published "Piloting a speed limit on AI self-improvement." The mechanism is simple to state. When a new model advances the frontier of capabilities, it may be used for safety work for fourteen days, but not for capabilities research. Anthropic applied it to one internal model it calls Model 8, which finished training on December 3. The clock ran from that date, and the internal policy took effect December 4.</p>
     <p>What was paused is specific. Compute multiplier research. Speeding up training. Building environments and data meant mainly to advance capabilities. Directing other models to do any of that. What stayed allowed: math and science research, security fixes, product work, and evaluating Model 8 itself. Gray areas, including fixing reward hacks, code review and interpretability, came with a rule that any proposal that improves capabilities was not allowed.</p>
     <p>Enforcement was attestation plus a small team that answered over 95 percent of policy questions within 24 hours, with AI agents searching for violations. The violations they found were generally minor and unintentional. The preliminary number: about 0.3 percent of Model 8 usage went to paused capabilities work, against about 12 percent for Model 7 in its first fourteen days. Anthropic estimates a reduction of roughly 98 percent.</p>
@@ -1625,7 +1625,7 @@ body::before{
       <p>The mechanism worth knowing is the fallback. Classifiers redirect blocked requests to an earlier model and tell the user. Biology blocks go to Opus 5 or Sonnet 5.5. Cryptography and advanced math, covering most number theory, complexity theory and quantum algorithms, go to the 5.5 models. LLM pretraining research is blocked on Opus 5.6 only. Anthropic says trigger rates are under 0.5 percent for most categories, and that it would rather start too strict. Thinking is always on, and requests that turn it off return an error.</p>
       <p>The blast radius is anyone with a pipeline that touches those subjects. A cryptography team that sees quality drop mid-week may be getting Opus 5.5 without having asked for it. The read is that the model is now sold with a perimeter, and the perimeter is the product decision. The builder's move: log which model actually answered, and apply to the verification programs if your work sits near the lines.</p>
       <p><em><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">anthropic.com/claude-opus-5-6-and-sonnet-5-6</a></em></p>
-      <h3 style="font-family:var(--disp);font-weight:500;font-style:italic;font-size:30px;letter-spacing:-.02em;line-height:1.15;color:var(--ink);margin:32px 0 14px">Claude Code 2.1.354 Moves Your Defaults for You.</h3>
+      <figure class="pf-fig pf-jumpfig"><img src="img/2026-12-25/story-2-atkinson.png" alt="A hand-operated railway switch beside the tracks at Mielec station." loading="lazy"><figcaption class="pf-cap">A hand-operated railway switch at Mielec station, on the Łódź, Dębica line in Poland. <i>PIVISO, CC0.</i></figcaption></figure><h3 style="font-family:var(--disp);font-weight:500;font-style:italic;font-size:30px;letter-spacing:-.02em;line-height:1.15;color:var(--ink);margin:32px 0 14px">Claude Code 2.1.354 Moves Your Defaults for You.</h3>
       <p>The CLI changelog entry that adds both models also moves things. Saved Opus 5.5 and Sonnet 5.5 picks migrate to 5.6, effort starts at medium on the new models, and a level you saved for the old ones does not carry over. On Enterprise plans the new models are off until an admin turns them on. On Microsoft Foundry the default model becomes Sonnet 5.6. Amazon Bedrock stays on older models in the EU, Japan and Australia, and the Mantle endpoint does not have 5.6 yet.</p>
       <p>The blast radius is quiet drift. Teams on third-party clouds who never touched a setting can find the model behind an alias changed, and with no quota on the new model, requests fail or hang. The builder's move is one line: set the default model environment variables explicitly, then upgrade when you choose to.</p>
       <p><em><a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md">github.com/anthropics/claude-code/blob/main/CHANGELOG.md</a></em></p>
