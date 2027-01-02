@@ -9,6 +9,15 @@ name: Deploy daily-pages to GitHub Pages
 #
 # No untrusted input reaches a run: step. The only inputs are the repository's
 # own checked-out files.
+#
+# Paper gate behavior (2026-12-10):
+#   - Edition pages WITH the paper marker: deploy normally
+#   - Edition pages WITHOUT the paper marker:
+#     - If paper version exists in history: SUBSTITUTE it (loud warning)
+#     - If no paper version ever: WITHHOLD from artifact (loud warning)
+#   - Old-layout edition pages NEVER go live
+#   - Gate succeeds (warnings) for fresh not-yet-paper pages (normal nightly window)
+#   - Gate fails (errors) only when pages are stale (>6h in wrong state)
 
 on:
   push:
@@ -35,13 +44,15 @@ jobs:
     steps:
       - name: Checkout daily-pages
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Need full history to restore paper versions
 
       - name: Sanity check the site before publishing
         run: |
           set -euo pipefail
           test -f index.html || { echo "index.html missing"; exit 1; }
-          pages=$(find anthropic-daily anthropic-weekly anthropic-monthly -name '*.html' | wc -l)
-          echo "pages: $pages"
+          pages=$(find anthropic-daily anthropic-weekly anthropic-monthly -name '*.html' 2>/dev/null | wc -l)
+          echo "pages before gate: $pages"
           test "$pages" -ge 100 || { echo "only $pages pages, refusing to publish a truncated site"; exit 1; }
           # every published page must start with a tag; 2026-05-27 once shipped base64
           bad=0
@@ -50,21 +61,28 @@ jobs:
           done < <(find . -name '*.html' -not -path './.git/*')
           test "$bad" -eq 0 || { echo "$bad malformed page(s)"; exit 1; }
 
-      - name: Paper gate (only the Edition Desk's paper pages go live)
+      - name: Paper gate (enforce paper layout, withhold/substitute as needed)
         id: gate
         run: bash .github/paper-gate.sh
 
+      - name: Post-gate sanity check
+        run: |
+          set -euo pipefail
+          pages=$(find anthropic-daily anthropic-weekly anthropic-monthly -name '*.html' 2>/dev/null | wc -l)
+          echo "pages after gate: $pages"
+          if [ "$pages" -lt 100 ]; then
+            echo "::error::Only $pages pages remain after gate. Too many withheld?"
+            exit 1
+          fi
+
       - name: Configure Pages
-        if: steps.gate.outputs.hold != 'true'
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
-        if: steps.gate.outputs.hold != 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
 
       - name: Deploy
-        if: steps.gate.outputs.hold != 'true'
         id: deployment
         uses: actions/deploy-pages@v4
